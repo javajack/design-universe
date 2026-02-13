@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    :root {
+      /* --- Palette: Light --- */
+      --bg-root: #FAFAF8;
+      --bg-sidebar: #F5F5F2;
+      --bg-surface-1: #FFFFFF;
+      --bg-surface-2: #F0F0ED;
+      --bg-surface-3: #E8E8E4;
+
+      --text-primary: #1A1917;
+      --text-secondary: #5C5B57;
+      --text-tertiary: #8D8C88;
+      --text-quaternary: #B5B4B0;
+
+      --border-default: rgba(0, 0, 0, 0.08);
+      --border-subtle: rgba(0, 0, 0, 0.05);
+      --border-strong: rgba(0, 0, 0, 0.14);
+
+      --accent: #0EA5E9;
+      --accent-light: #38BDF8;
+      --accent-dark: #0284C7;
+      --accent-glow: rgba(14, 165, 233, 0.35);
+      --accent-bg: rgba(14, 165, 233, 0.08);
+      --accent-bg-hover: rgba(14, 165, 233, 0.12);
+
+      --status-success: #34D399;
+      --status-success-text: #047857;
+      --status-success-bg: rgba(52, 211, 153, 0.15);
+      --status-danger: #FB7185;
+      --status-danger-text: #BE123C;
+      --status-danger-bg: rgba(251, 113, 133, 0.15);
+      --status-warning: #FBBF24;
+      --status-warning-text: #A16207;
+      --status-warning-bg: rgba(251, 191, 36, 0.15);
+      --status-info: #0EA5E9;
+      --status-info-text: #0369A1;
+      --status-info-bg: rgba(14, 165, 233, 0.15);
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+      --shadow-md: 0 2px 4px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 4px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.08), 0 16px 48px rgba(0,0,0,0.04);
+      --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.05);
+      --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.08);
+
+      --inner-glow: inset 0 1px 0 0 rgba(255,255,255,0.8);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --sidebar-width: 240px;
+      --sidebar-collapsed: 56px;
+      --topbar-height: 56px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Satoshi', 'Inter', sans-serif;
+      --font-mono: 'Geist Mono', 'SF Mono', 'Fira Code', monospace;
+
+      --row-divider: rgba(0, 0, 0, 0.06);
+      --selection-bg: rgba(14, 165, 233, 0.20);
+      --selection-text: #1A1917;
+      --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+      --scrollbar-track: transparent;
+
+      --noise-opacity: 0.03;
+
+      color-scheme: light;
+    }
+
+    /* --- Palette: Dark --- */
+    [data-theme="dark"] {
+      --bg-root: #111110;
+      --bg-sidebar: #1A1A18;
+      --bg-surface-1: #1E1E1C;
+      --bg-surface-2: #262624;
+      --bg-surface-3: #2E2E2C;
+
+      --text-primary: #EDEDEA;
+      --text-secondary: #A3A29E;
+      --text-tertiary: #706F6B;
+      --text-quaternary: #4A4A47;
+
+      --border-default: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --accent-bg: rgba(14, 165, 233, 0.12);
+      --accent-bg-hover: rgba(14, 165, 233, 0.18);
+      --accent-glow: rgba(14, 165, 233, 0.25);
+
+      --status-success-text: #6EE7B7;
+      --status-success-bg: rgba(52, 211, 153, 0.12);
+      --status-danger-text: #FDA4AF;
+      --status-danger-bg: rgba(251, 113, 133, 0.12);
+      --status-warning-text: #FDE68A;
+      --status-warning-bg: rgba(251, 191, 36, 0.12);
+      --status-info-text: #7DD3FC;
+      --status-info-bg: rgba(14, 165, 233, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-md: 0 2px 4px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.3);
+      --shadow-lg: 0 4px 8px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4), 0 16px 48px rgba(0,0,0,0.2);
+      --shadow-card: 0 1px 2px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.05);
+      --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+
+      --inner-glow: inset 0 1px 0 0 rgba(255,255,255,0.06);
+      --row-divider: rgba(255, 255, 255, 0.06);
+      --selection-bg: rgba(14, 165, 233, 0.30);
+      --selection-text: #EDEDEA;
+      --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+
+      color-scheme: dark;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--selection-text);
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-root);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow: hidden;
+      height: 100vh;
+      transition: background-color 300ms ease, color 300ms ease;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: var(--noise-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb);
+      opacity: 0.8;
+    }
+
+    /* Firefox scrollbar */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       LAYOUT SHELL
+       ============================================================ */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      transition: width 200ms ease, min-width 200ms ease;
+      position: relative;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-collapsed);
+      min-width: var(--sidebar-collapsed);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 16px 12px;
+      min-height: 56px;
+    }
+
+    .sidebar-logo {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px var(--accent-glow);
+    }
+
+    .sidebar-logo svg {
+      width: 16px;
+      height: 16px;
+      fill: #fff;
+    }
+
+    .sidebar-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 150ms ease;
+    }
+
+    .sidebar.collapsed .sidebar-wordmark {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-collapse-btn {
+      position: absolute;
+      top: 18px;
+      right: -12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 150ms ease, transform 80ms ease, background 80ms ease;
+      z-index: 110;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar:hover .sidebar-collapse-btn {
+      opacity: 1;
+    }
+
+    .sidebar-collapse-btn:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .sidebar-collapse-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sidebar-collapse-btn svg {
+      width: 12px;
+      height: 12px;
+      color: var(--text-tertiary);
+      transition: transform 200ms ease;
+    }
+
+    .sidebar.collapsed .sidebar-collapse-btn svg {
+      transform: rotate(180deg);
+    }
+
+    /* Sidebar nav */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 4px 8px;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      padding: 24px 8px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 150ms ease, height 200ms ease, padding 200ms ease;
+    }
+
+    .sidebar.collapsed .nav-section-label {
+      opacity: 0;
+      height: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 80ms ease, color 80ms ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-item:active {
+      transform: scale(0.98);
+      transition: transform 80ms ease;
+    }
+
+    .nav-item.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-item.active:hover {
+      background: var(--accent-bg-hover);
+    }
+
+    .nav-item-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-item-label {
+      opacity: 1;
+      transition: opacity 150ms ease;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .nav-item-label {
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+    }
+
+    .nav-item-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-bg);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      transition: opacity 150ms ease;
+    }
+
+    .sidebar.collapsed .nav-item-badge {
+      opacity: 0;
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* Sidebar footer */
+    .sidebar-footer {
+      padding: 12px 8px;
+      border-top: 1px solid var(--border-default);
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 80ms ease;
+      overflow: hidden;
+    }
+
+    .sidebar-user:hover {
+      background: var(--border-subtle);
+    }
+
+    .sidebar-user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-info {
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 1;
+      transition: opacity 150ms ease;
+    }
+
+    .sidebar.collapsed .sidebar-user-info {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-user-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sidebar-user-email {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    /* ============================================================
+       MAIN CONTENT
+       ============================================================ */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* ============================================================
+       TOP BAR
+       ============================================================ */
+    .topbar {
+      height: var(--topbar-height);
+      min-height: var(--topbar-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-root);
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .breadcrumb-item {
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: color 80ms ease;
+    }
+
+    .breadcrumb-item:hover {
+      color: var(--text-secondary);
+    }
+
+    .breadcrumb-item.current {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .breadcrumb-sep {
+      color: var(--text-quaternary);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .topbar-center {
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 12px 0 36px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--bg-surface-1);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-bg);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-quaternary);
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-default);
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+      line-height: 1.4;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .topbar-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background 80ms ease, color 80ms ease;
+      position: relative;
+    }
+
+    .topbar-icon-btn:hover {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .topbar-icon-btn:active {
+      transform: scale(0.98);
+      transition: transform 80ms ease;
+    }
+
+    .topbar-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-danger);
+      border: 1.5px solid var(--bg-root);
+    }
+
+    .topbar-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: box-shadow 150ms ease;
+      margin-left: 4px;
+    }
+
+    .topbar-avatar:hover {
+      box-shadow: 0 0 0 2px var(--bg-root), 0 0 0 4px var(--accent);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background 80ms ease, color 80ms ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.98);
+      transition: transform 80ms ease;
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* ============================================================
+       SCROLL AREA
+       ============================================================ */
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 40px;
+    }
+
+    .content-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Page header */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    .page-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: none;
+      transition: background 80ms ease, box-shadow 80ms ease, transform 80ms ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(14, 165, 233, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-1);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       STAT CARDS
+       ============================================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface-1);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 200ms ease, transform 200ms ease;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--inner-glow);
+      pointer-events: none;
+    }
+
+    .stat-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-unit {
+      font-size: 18px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .stat-trend {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      flex-shrink: 0;
+      margin-bottom: 4px;
+    }
+
+    .stat-trend.up {
+      color: var(--status-success-text);
+    }
+
+    .stat-trend.down {
+      color: var(--status-danger-text);
+    }
+
+    .stat-trend svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stat-sparkline {
+      margin-top: 14px;
+      width: 100%;
+      height: 36px;
+    }
+
+    .stat-sparkline polyline {
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       CHART + ACTIVITY 2-COL
+       ============================================================ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .panel {
+      background: var(--bg-surface-1);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--inner-glow);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-tabs {
+      display: flex;
+      gap: 2px;
+      background: var(--bg-surface-2);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .panel-tab {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 5px;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      transition: color 80ms ease, background 80ms ease;
+    }
+
+    .panel-tab:hover {
+      color: var(--text-secondary);
+    }
+
+    .panel-tab.active {
+      background: var(--bg-surface-1);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Chart */
+    .chart-area {
+      padding: 0 20px 20px;
+      position: relative;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 220px;
+    }
+
+    .chart-grid-line {
+      stroke: var(--text-tertiary);
+      stroke-width: 1;
+    }
+
+    .chart-label {
+      font-size: 11px;
+      fill: var(--text-tertiary);
+      font-family: var(--font-sans);
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-dot {
+      fill: var(--accent);
+      stroke: var(--bg-surface-1);
+      stroke-width: 2;
+    }
+
+    .chart-area-fill {
+      opacity: 0.18;
+    }
+
+    /* Activity feed */
+    .activity-feed {
+      padding: 0 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .activity-item:not(:last-child) {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .activity-timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      flex-shrink: 0;
+      width: 32px;
+    }
+
+    .activity-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .activity-line {
+      position: absolute;
+      top: 38px;
+      bottom: -10px;
+      width: 1.5px;
+      background: var(--border-default);
+    }
+
+    .activity-item:last-child .activity-line {
+      display: none;
+    }
+
+    .activity-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .activity-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .activity-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .activity-target {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .activity-time {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-success {
+      background: var(--status-success-bg);
+      color: var(--status-success-text);
+    }
+
+    .badge-danger {
+      background: var(--status-danger-bg);
+      color: var(--status-danger-text);
+    }
+
+    .badge-warning {
+      background: var(--status-warning-bg);
+      color: var(--status-warning-text);
+    }
+
+    .badge-info {
+      background: var(--status-info-bg);
+      color: var(--status-info-text);
+    }
+
+    /* ============================================================
+       DATA TABLE
+       ============================================================ */
+    .table-panel {
+      background: var(--bg-surface-1);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .table-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--inner-glow);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+    }
+
+    .table-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      text-align: left;
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--row-divider);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      font-size: 13px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--row-divider);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background 80ms ease;
+    }
+
+    tbody tr:hover {
+      background: var(--accent-bg);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-project-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-project-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .table-project-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-project-title {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .table-project-slug {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-family: var(--font-mono);
+    }
+
+    .table-member-stack {
+      display: flex;
+    }
+
+    .table-member {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      margin-left: -6px;
+      border: 2px solid var(--bg-surface-1);
+    }
+
+    .table-member:first-child {
+      margin-left: 0;
+    }
+
+    .progress-bar-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-bar {
+      width: 100px;
+      height: 6px;
+      background: var(--bg-surface-3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), #FB923C);
+      transition: width 300ms ease;
+    }
+
+    .progress-bar-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 32px;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+
+    tbody tr:hover .table-actions {
+      opacity: 1;
+    }
+
+    .table-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-tertiary);
+      transition: background 80ms ease, color 80ms ease;
+    }
+
+    .table-action-btn:hover {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+    }
+
+    .table-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .table-action-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Status dot in table */
+    .table-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .table-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MOBILE BOTTOM TAB BAR
+       ============================================================ */
+    .mobile-tab-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--bg-sidebar);
+      border-top: 1px solid var(--border-default);
+      z-index: 200;
+      padding: 0 8px;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .mobile-tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text-tertiary);
+      transition: color 80ms ease;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+    }
+
+    .mobile-tab-item.active {
+      color: var(--accent);
+    }
+
+    .mobile-tab-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mobile-tab-label {
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .mobile-tab-bar {
+        display: flex;
+      }
+      .content-scroll {
+        padding: 20px;
+        padding-bottom: 72px;
+      }
+      .topbar {
+        padding: 0 16px;
+      }
+      .topbar-center {
+        display: none;
+      }
+      .page-header {
+        flex-direction: column;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat-value {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ========================================================
+         SIDEBAR
+         ======================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="sidebar-wordmark">Nexus</span>
+      </div>
+
+      <button class="sidebar-collapse-btn" id="collapseBtn" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="#" class="nav-item active">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span class="nav-item-label">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span class="nav-item-label">My Tasks</span>
+          <span class="nav-item-badge">12</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="nav-item-label">Messages</span>
+          <span class="nav-item-badge">3</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <span class="nav-item-label">Documents</span>
+        </a>
+
+        <div class="nav-section-label">Workspace</div>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="nav-item-label">Projects</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span class="nav-item-label">Team</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span class="nav-item-label">Calendar</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <span class="nav-item-label">Analytics</span>
+        </a>
+
+        <div class="nav-section-label">Settings</div>
+        <a href="#" class="nav-item">
+          <span class="nav-item-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span class="nav-item-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">AK</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Ada Kepler</div>
+            <div class="sidebar-user-email">ada@nexus.dev</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================================
+         MAIN
+         ======================================================== -->
+    <main class="main-content">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="#" class="breadcrumb-item">Workspace</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-item current" aria-current="page">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="topbar-center">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="search-input" placeholder="Search projects, tasks, people..." aria-label="Search">
+            <span class="search-shortcut" aria-hidden="true">/</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button class="topbar-icon-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-dot" aria-hidden="true"></span>
+          </button>
+          <div class="topbar-avatar" role="button" tabindex="0" title="Ada Kepler" aria-label="User menu">AK</div>
+        </div>
+      </header>
+
+      <!-- Scrollable content area -->
+      <div class="content-scroll">
+        <div class="content-inner">
+          <!-- Page header -->
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Good morning, Ada</h1>
+              <p class="page-subtitle">Here is what is happening across your projects today.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+              <button class="btn btn-primary">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Project
+              </button>
+            </div>
+          </div>
+
+          <!-- Stat cards -->
+          <section class="stats-grid" aria-label="Key metrics">
+            <!-- Card 1: Active Projects -->
+            <article class="stat-card">
+              <div class="stat-label">Active Projects</div>
+              <div class="stat-value-row">
+                <span class="stat-value">24</span>
+                <span class="stat-trend up">
+                  <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                  +12%
+                </span>
+              </div>
+              <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,28 10,24 20,26 30,18 40,22 50,14 60,16 70,10 80,12 90,6 100,8 110,4 120,2 120,36 0,36" fill="url(#sparkGrad1)"/>
+                <polyline points="0,28 10,24 20,26 30,18 40,22 50,14 60,16 70,10 80,12 90,6 100,8 110,4 120,2" stroke="var(--accent)" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+              </svg>
+            </article>
+
+            <!-- Card 2: Tasks Completed -->
+            <article class="stat-card">
+              <div class="stat-label">Tasks Completed</div>
+              <div class="stat-value-row">
+                <span class="stat-value">186</span>
+                <span class="stat-trend up">
+                  <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                  +23%
+                </span>
+              </div>
+              <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#34D399" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,30 10,28 20,22 30,26 40,18 50,20 60,12 70,16 80,8 90,10 100,6 110,8 120,4 120,36 0,36" fill="url(#sparkGrad2)"/>
+                <polyline points="0,30 10,28 20,22 30,26 40,18 50,20 60,12 70,16 80,8 90,10 100,6 110,8 120,4" stroke="#34D399" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+              </svg>
+            </article>
+
+            <!-- Card 3: Team Velocity -->
+            <article class="stat-card">
+              <div class="stat-label">Team Velocity</div>
+              <div class="stat-value-row">
+                <span class="stat-value">94<span class="stat-unit"> pts</span></span>
+                <span class="stat-trend down">
+                  <svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                  -4%
+                </span>
+              </div>
+              <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FB7185" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,8 10,10 20,6 30,12 40,14 50,10 60,18 70,14 80,20 90,22 100,18 110,26 120,24 120,36 0,36" fill="url(#sparkGrad3)"/>
+                <polyline points="0,8 10,10 20,6 30,12 40,14 50,10 60,18 70,14 80,20 90,22 100,18 110,26 120,24" stroke="#FB7185" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+              </svg>
+            </article>
+
+            <!-- Card 4: Revenue -->
+            <article class="stat-card">
+              <div class="stat-label">Monthly Revenue</div>
+              <div class="stat-value-row">
+                <span class="stat-value">$48.2<span class="stat-unit">k</span></span>
+                <span class="stat-trend up">
+                  <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                  +18%
+                </span>
+              </div>
+              <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,26 10,22 20,28 30,20 40,16 50,22 60,14 70,18 80,10 90,14 100,8 110,6 120,4 120,36 0,36" fill="url(#sparkGrad4)"/>
+                <polyline points="0,26 10,22 20,28 30,20 40,16 50,22 60,14 70,18 80,10 90,14 100,8 110,6 120,4" stroke="#FBBF24" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+              </svg>
+            </article>
+          </section>
+
+          <!-- Chart + Activity -->
+          <div class="two-col">
+            <!-- Revenue Chart -->
+            <section class="panel" aria-label="Revenue chart">
+              <div class="panel-header">
+                <h2 class="panel-title">Revenue Overview</h2>
+                <div class="panel-tabs" role="tablist">
+                  <button class="panel-tab active" role="tab" aria-selected="true">Week</button>
+                  <button class="panel-tab" role="tab" aria-selected="false">Month</button>
+                  <button class="panel-tab" role="tab" aria-selected="false">Year</button>
+                </div>
+              </div>
+              <div class="chart-area">
+                <svg class="chart-svg" viewBox="0 0 660 220" preserveAspectRatio="none" role="img" aria-label="Revenue line chart showing upward trend from Monday to Saturday">
+                  <defs>
+                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Grid lines -->
+                  <line x1="40" y1="30" x2="640" y2="30" class="chart-grid-line" stroke-opacity="0.06"/>
+                  <line x1="40" y1="70" x2="640" y2="70" class="chart-grid-line" stroke-opacity="0.06"/>
+                  <line x1="40" y1="110" x2="640" y2="110" class="chart-grid-line" stroke-opacity="0.06"/>
+                  <line x1="40" y1="150" x2="640" y2="150" class="chart-grid-line" stroke-opacity="0.06"/>
+                  <line x1="40" y1="190" x2="640" y2="190" class="chart-grid-line" stroke-opacity="0.06"/>
+
+                  <!-- Y-axis labels -->
+                  <text x="32" y="34" text-anchor="end" class="chart-label">$60k</text>
+                  <text x="32" y="74" text-anchor="end" class="chart-label">$50k</text>
+                  <text x="32" y="114" text-anchor="end" class="chart-label">$40k</text>
+                  <text x="32" y="154" text-anchor="end" class="chart-label">$30k</text>
+                  <text x="32" y="194" text-anchor="end" class="chart-label">$20k</text>
+
+                  <!-- X-axis labels -->
+                  <text x="80" y="212" text-anchor="middle" class="chart-label">Mon</text>
+                  <text x="180" y="212" text-anchor="middle" class="chart-label">Tue</text>
+                  <text x="280" y="212" text-anchor="middle" class="chart-label">Wed</text>
+                  <text x="380" y="212" text-anchor="middle" class="chart-label">Thu</text>
+                  <text x="480" y="212" text-anchor="middle" class="chart-label">Fri</text>
+                  <text x="580" y="212" text-anchor="middle" class="chart-label">Sat</text>
+
+                  <!-- Area fill -->
+                  <polygon
+                    points="80,150 180,110 280,130 380,70 480,90 580,40 580,190 80,190"
+                    fill="url(#chartFill)"
+                    class="chart-area-fill"
+                  />
+
+                  <!-- Line -->
+                  <polyline
+                    points="80,150 180,110 280,130 380,70 480,90 580,40"
+                    class="chart-line"
+                  />
+
+                  <!-- Data dots -->
+                  <circle cx="80" cy="150" r="4" class="chart-dot"/>
+                  <circle cx="180" cy="110" r="4" class="chart-dot"/>
+                  <circle cx="280" cy="130" r="4" class="chart-dot"/>
+                  <circle cx="380" cy="70" r="4" class="chart-dot"/>
+                  <circle cx="480" cy="90" r="4" class="chart-dot"/>
+                  <circle cx="580" cy="40" r="4.5" class="chart-dot" style="filter: drop-shadow(0 0 4px var(--accent-glow))"/>
+                </svg>
+              </div>
+            </section>
+
+            <!-- Activity Feed -->
+            <section class="panel" aria-label="Recent activity">
+              <div class="panel-header">
+                <h2 class="panel-title">Recent Activity</h2>
+                <a href="#" style="font-size:12px;color:var(--accent);text-decoration:none;font-weight:500;">View all</a>
+              </div>
+              <div class="activity-feed">
+                <div class="activity-item">
+                  <div class="activity-timeline">
+                    <div class="activity-avatar" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
+                    <div class="activity-line" aria-hidden="true"></div>
+                  </div>
+                  <div class="activity-body">
+                    <div class="activity-text">
+                      <span class="activity-name">Max Rivera</span> completed task <span class="activity-target">API Integration</span>
+                    </div>
+                    <div class="activity-meta">
+                      <span class="activity-time">2 min ago</span>
+                      <span class="status-badge badge-success">Done</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <div class="activity-timeline">
+                    <div class="activity-avatar" style="background:linear-gradient(135deg,#F472B6,#EC4899)">SL</div>
+                    <div class="activity-line" aria-hidden="true"></div>
+                  </div>
+                  <div class="activity-body">
+                    <div class="activity-text">
+                      <span class="activity-name">Sofia Lin</span> opened issue <span class="activity-target">Auth flow broken on Safari</span>
+                    </div>
+                    <div class="activity-meta">
+                      <span class="activity-time">18 min ago</span>
+                      <span class="status-badge badge-danger">Bug</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <div class="activity-timeline">
+                    <div class="activity-avatar" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                    <div class="activity-line" aria-hidden="true"></div>
+                  </div>
+                  <div class="activity-body">
+                    <div class="activity-text">
+                      <span class="activity-name">Jun Chen</span> deployed <span class="activity-target">v2.4.0</span> to production
+                    </div>
+                    <div class="activity-meta">
+                      <span class="activity-time">1 hr ago</span>
+                      <span class="status-badge badge-info">Deploy</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <div class="activity-timeline">
+                    <div class="activity-avatar" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)">AK</div>
+                    <div class="activity-line" aria-hidden="true"></div>
+                  </div>
+                  <div class="activity-body">
+                    <div class="activity-text">
+                      <span class="activity-name">Ada Kepler</span> created project <span class="activity-target">Q1 Roadmap</span>
+                    </div>
+                    <div class="activity-meta">
+                      <span class="activity-time">3 hrs ago</span>
+                      <span class="status-badge badge-warning">New</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="activity-item">
+                  <div class="activity-timeline">
+                    <div class="activity-avatar" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                  </div>
+                  <div class="activity-body">
+                    <div class="activity-text">
+                      <span class="activity-name">Olivia Park</span> reviewed PR <span class="activity-target">#482 Perf optimizations</span>
+                    </div>
+                    <div class="activity-meta">
+                      <span class="activity-time">5 hrs ago</span>
+                      <span class="status-badge badge-success">Approved</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Data Table -->
+          <section class="table-panel" aria-label="Active projects table">
+            <div class="table-header">
+              <h2 class="table-title">Active Projects</h2>
+              <div class="panel-tabs" role="tablist">
+                <button class="panel-tab active" role="tab" aria-selected="true">All</button>
+                <button class="panel-tab" role="tab" aria-selected="false">Active</button>
+                <button class="panel-tab" role="tab" aria-selected="false">Archived</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Project</th>
+                    <th>Status</th>
+                    <th>Team</th>
+                    <th>Progress</th>
+                    <th>Deadline</th>
+                    <th style="width:80px"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="table-project-name">
+                        <div class="table-project-icon" style="background:rgba(14,165,233,0.12);color:#0EA5E9;">N</div>
+                        <div class="table-project-info">
+                          <span class="table-project-title">Nexus Core</span>
+                          <span class="table-project-slug">nexus-core</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-status">
+                        <span class="table-status-dot" style="background:#34D399"></span>
+                        On Track
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-member-stack">
+                        <div class="table-member" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#F472B6,#EC4899)">SL</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="progress-bar-wrapper">
+                        <div class="progress-bar"><div class="progress-bar-fill" style="width:78%"></div></div>
+                        <span class="progress-bar-text">78%</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary)">Mar 15, 2026</td>
+                    <td>
+                      <div class="table-actions">
+                        <button class="table-action-btn" aria-label="Edit project">
+                          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="table-action-btn" aria-label="More options">
+                          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="table-project-name">
+                        <div class="table-project-icon" style="background:rgba(251,113,133,0.12);color:#FB7185;">M</div>
+                        <div class="table-project-info">
+                          <span class="table-project-title">Mobile App v3</span>
+                          <span class="table-project-slug">mobile-v3</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-status">
+                        <span class="table-status-dot" style="background:#FBBF24"></span>
+                        At Risk
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-member-stack">
+                        <div class="table-member" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)">AK</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="progress-bar-wrapper">
+                        <div class="progress-bar"><div class="progress-bar-fill" style="width:42%"></div></div>
+                        <span class="progress-bar-text">42%</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary)">Feb 28, 2026</td>
+                    <td>
+                      <div class="table-actions">
+                        <button class="table-action-btn" aria-label="Edit project">
+                          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="table-action-btn" aria-label="More options">
+                          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="table-project-name">
+                        <div class="table-project-icon" style="background:rgba(52,211,153,0.12);color:#34D399;">D</div>
+                        <div class="table-project-info">
+                          <span class="table-project-title">Design System 2.0</span>
+                          <span class="table-project-slug">design-sys</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-status">
+                        <span class="table-status-dot" style="background:#34D399"></span>
+                        On Track
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-member-stack">
+                        <div class="table-member" style="background:linear-gradient(135deg,#F472B6,#EC4899)">SL</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="progress-bar-wrapper">
+                        <div class="progress-bar"><div class="progress-bar-fill" style="width:91%"></div></div>
+                        <span class="progress-bar-text">91%</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary)">Feb 20, 2026</td>
+                    <td>
+                      <div class="table-actions">
+                        <button class="table-action-btn" aria-label="Edit project">
+                          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="table-action-btn" aria-label="More options">
+                          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="table-project-name">
+                        <div class="table-project-icon" style="background:rgba(167,139,250,0.12);color:#A78BFA;">A</div>
+                        <div class="table-project-info">
+                          <span class="table-project-title">Analytics Pipeline</span>
+                          <span class="table-project-slug">analytics</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-status">
+                        <span class="table-status-dot" style="background:#0EA5E9"></span>
+                        In Review
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-member-stack">
+                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)">AK</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="progress-bar-wrapper">
+                        <div class="progress-bar"><div class="progress-bar-fill" style="width:65%"></div></div>
+                        <span class="progress-bar-text">65%</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary)">Apr 1, 2026</td>
+                    <td>
+                      <div class="table-actions">
+                        <button class="table-action-btn" aria-label="Edit project">
+                          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="table-action-btn" aria-label="More options">
+                          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="table-project-name">
+                        <div class="table-project-icon" style="background:rgba(251,191,36,0.12);color:#FBBF24;">I</div>
+                        <div class="table-project-info">
+                          <span class="table-project-title">Infrastructure Upgrade</span>
+                          <span class="table-project-slug">infra-v2</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-status">
+                        <span class="table-status-dot" style="background:#FB7185"></span>
+                        Blocked
+                      </div>
+                    </td>
+                    <td>
+                      <div class="table-member-stack">
+                        <div class="table-member" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="progress-bar-wrapper">
+                        <div class="progress-bar"><div class="progress-bar-fill" style="width:28%"></div></div>
+                        <span class="progress-bar-text">28%</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary)">May 10, 2026</td>
+                    <td>
+                      <div class="table-actions">
+                        <button class="table-action-btn" aria-label="Edit project">
+                          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                        <button class="table-action-btn" aria-label="More options">
+                          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       MOBILE BOTTOM TAB BAR
+       ============================================================ -->
+  <nav class="mobile-tab-bar" aria-label="Mobile navigation">
+    <button class="mobile-tab-item active" aria-label="Home">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="mobile-tab-label">Home</span>
+    </button>
+    <button class="mobile-tab-item" aria-label="Tasks">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="mobile-tab-label">Tasks</span>
+    </button>
+    <button class="mobile-tab-item" aria-label="Projects">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span class="mobile-tab-label">Projects</span>
+    </button>
+    <button class="mobile-tab-item" aria-label="Chat">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="mobile-tab-label">Chat</span>
+    </button>
+    <button class="mobile-tab-item" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="mobile-tab-label">Settings</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---- Theme ------------------------------------------------ */
+      var html = document.documentElement;
+      var themeToggle = document.getElementById('themeToggle');
+      var THEME_KEY = 'nexus-theme';
+
+      function getSystemTheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function setTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+      }
+
+      // Initialise from storage or system preference
+      var stored = localStorage.getItem(THEME_KEY);
+      setTheme(stored || getSystemTheme());
+
+      // React to system-level changes when no manual preference is stored
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(THEME_KEY)) {
+          setTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+
+      themeToggle.addEventListener('click', function () {
+        setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ---- Sidebar collapse ------------------------------------- */
+      var sidebar = document.getElementById('sidebar');
+      var collapseBtn = document.getElementById('collapseBtn');
+      var COLLAPSE_KEY = 'nexus-sidebar-collapsed';
+
+      if (localStorage.getItem(COLLAPSE_KEY) === 'true') {
+        sidebar.classList.add('collapsed');
+      }
+
+      collapseBtn.addEventListener('click', function () {
+        sidebar.classList.toggle('collapsed');
+        localStorage.setItem(COLLAPSE_KEY, sidebar.classList.contains('collapsed'));
+      });
+
+      /* ---- Panel tab switching ---------------------------------- */
+      document.querySelectorAll('.panel-tabs').forEach(function (group) {
+        var tabs = group.querySelectorAll('.panel-tab');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) {
+              t.classList.remove('active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+          });
+        });
+      });
+
+      /* ---- Sidebar nav ------------------------------------------ */
+      document.querySelectorAll('.nav-item').forEach(function (item) {
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelectorAll('.nav-item').forEach(function (n) {
+            n.classList.remove('active');
+          });
+          item.classList.add('active');
+        });
+      });
+
+      /* ---- Mobile tab bar --------------------------------------- */
+      document.querySelectorAll('.mobile-tab-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          document.querySelectorAll('.mobile-tab-item').forEach(function (t) {
+            t.classList.remove('active');
+          });
+          item.classList.add('active');
+        });
+      });
+
+      /* ---- "/" keyboard shortcut to focus search ---------------- */
+      document.addEventListener('keydown', function (e) {
+        var tag = document.activeElement.tagName;
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !document.activeElement.isContentEditable) {
+          e.preventDefault();
+          var searchInput = document.querySelector('.search-input');
+          if (searchInput) searchInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

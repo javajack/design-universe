@@ -1,0 +1,8 @@
+{
+  "name": "design-universe",
+  "displayName": "Design Universe",
+  "description": "A comprehensive design system skill that combines Apple HIG, Google Material Design 3, and modern open-source tooling for differentiated, humane product design across all platforms and color modes.",
+  "version": "1.0.0",
+  "author": "rakesh",
+  "skills": ["design-universe"]
+}

@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       DESIGN UNIVERSE — Nexus Settings Page
+       Demonstrates: Sidebar navigation, tab bar
+       with sliding indicator, profile/avatar,
+       appearance theme picker, toggle switches
+       with squish, integrations grid, security,
+       danger zone, segmented controls, dark mode
+       ============================================ */
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* === CUSTOM PROPERTIES — LIGHT (default) === */
+    :root {
+      /* Surfaces — warm cream palette */
+      --surface-0: #FAFAF8;
+      --surface-1: #F4F4F1;
+      --surface-2: #EAEAE6;
+      --surface-3: #DDDDD8;
+      --surface-4: #C8C8C2;
+
+      /* Text */
+      --text-primary: #1A1917;
+      --text-secondary: #6B6B63;
+      --text-tertiary: #9C9C93;
+      --text-disabled: #C8C8C2;
+
+      /* Borders — rgba-based, not solid gray */
+      --border-default: rgba(26, 25, 23, 0.10);
+      --border-strong: rgba(26, 25, 23, 0.18);
+      --divider: rgba(26, 25, 23, 0.06);
+
+      /* Accent — Sky Blue */
+      --accent: #0EA5E9;
+      --accent-hover: #0284C7;
+      --accent-glow: rgba(14, 165, 233, 0.12);
+      --accent-bg: rgba(14, 165, 233, 0.06);
+      --accent-bg-strong: rgba(14, 165, 233, 0.12);
+
+      /* Semantic */
+      --green-dot: #22C55E;
+      --green-bg: rgba(34, 197, 94, 0.08);
+      --green-text: #15803D;
+      --red: #EF4444;
+      --red-hover: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-bg-subtle: rgba(239, 68, 68, 0.04);
+      --red-border: rgba(239, 68, 68, 0.20);
+      --red-text: #B91C1C;
+
+      /* Shadows */
+      --shadow-xs: 0 1px 2px rgba(26, 25, 23, 0.05);
+      --shadow-sm: 0 1px 3px rgba(26, 25, 23, 0.08), 0 1px 2px rgba(26, 25, 23, 0.04);
+      --shadow-md: 0 4px 12px rgba(26, 25, 23, 0.08), 0 2px 4px rgba(26, 25, 23, 0.04);
+      --shadow-lg: 0 12px 40px rgba(26, 25, 23, 0.12), 0 4px 12px rgba(26, 25, 23, 0.06);
+      --shadow-tab: 0 1px 3px rgba(26, 25, 23, 0.10), 0 1px 2px rgba(26, 25, 23, 0.06);
+      --shadow-toggle: 0 1px 3px rgba(26, 25, 23, 0.20), 0 1px 2px rgba(26, 25, 23, 0.10);
+      --shadow-card-hover: 0 8px 24px rgba(26, 25, 23, 0.10), 0 2px 8px rgba(26, 25, 23, 0.04);
+
+      /* Glass */
+      --glass-bg: rgba(250, 250, 248, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.60);
+
+      /* Inner glow for cards */
+      --card-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.80);
+
+      /* Noise */
+      --noise-opacity: 0.03;
+
+      /* Typography */
+      --font-heading: 'Satoshi', 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', Roboto, sans-serif;
+
+      /* Radii */
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --radius-xl: 12px;
+      --radius-2xl: 16px;
+      --radius-full: 9999px;
+
+      /* Sizes */
+      --sidebar-width: 240px;
+      --input-height: 40px;
+
+      /* Easing */
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
+      --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+
+      /* Selection */
+      --selection-bg: rgba(14, 165, 233, 0.20);
+      --selection-text: #1A1917;
+    }
+
+    /* === DARK THEME === */
+    [data-theme="dark"] {
+      --surface-0: #111110;
+      --surface-1: #191918;
+      --surface-2: #222221;
+      --surface-3: #2E2E2C;
+      --surface-4: #3D3D3A;
+
+      --text-primary: #EDEDEA;
+      --text-secondary: #A3A39D;
+      --text-tertiary: #706F6A;
+      --text-disabled: #4A4A46;
+
+      --border-default: rgba(237, 237, 234, 0.08);
+      --border-strong: rgba(237, 237, 234, 0.14);
+      --divider: rgba(237, 237, 234, 0.05);
+
+      --accent: #38BDF8;
+      --accent-hover: #0EA5E9;
+      --accent-glow: rgba(14, 165, 233, 0.15);
+      --accent-bg: rgba(14, 165, 233, 0.08);
+      --accent-bg-strong: rgba(14, 165, 233, 0.14);
+
+      --green-dot: #4ADE80;
+      --green-bg: rgba(74, 222, 128, 0.10);
+      --green-text: #4ADE80;
+      --red: #F87171;
+      --red-hover: #EF4444;
+      --red-bg: rgba(239, 68, 68, 0.08);
+      --red-bg-subtle: rgba(239, 68, 68, 0.04);
+      --red-border: rgba(239, 68, 68, 0.15);
+      --red-text: #FCA5A5;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.20);
+      --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 1px 3px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 40px rgba(0, 0, 0, 0.40);
+      --shadow-tab: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 3px rgba(0, 0, 0, 0.30);
+      --shadow-toggle: 0 1px 3px rgba(0, 0, 0, 0.40);
+      --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+      --glass-bg: rgba(17, 17, 16, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.06);
+
+      --card-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+      --noise-opacity: 0.025;
+
+      --selection-bg: rgba(14, 165, 233, 0.25);
+      --selection-text: #EDEDEA;
+    }
+
+    /* === SELECTION === */
+    ::selection { background: var(--selection-bg); color: var(--selection-text); }
+
+    /* === SCROLLBAR === */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--surface-4); border-radius: var(--radius-full); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* === BASE === */
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--surface-0);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* === NOISE OVERLAY === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: var(--noise-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+    }
+
+    /* === FOCUS RING === */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--radius-md);
+    }
+    :focus:not(:focus-visible) { outline: none; }
+
+    /* === LAYOUT === */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      background: var(--surface-1);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 20px 12px;
+      position: relative;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      margin-bottom: 24px;
+    }
+    .sidebar-logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .sidebar-logo-text {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-section { margin-bottom: 20px; }
+    .sidebar-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-nav { list-style: none; }
+    .sidebar-nav li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+      min-height: 34px;
+    }
+    .sidebar-nav li a:hover {
+      background: var(--surface-2);
+      color: var(--text-primary);
+    }
+    .sidebar-nav li a.active {
+      background: var(--accent-bg-strong);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .sidebar-nav li a svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.70;
+    }
+    .sidebar-nav li a.active svg { opacity: 1; }
+
+    .sidebar-spacer { flex: 1; min-height: 16px; }
+
+    /* Theme toggle in sidebar */
+    .sidebar-theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+    .sidebar-theme-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar-theme-label svg { width: 14px; height: 14px; }
+
+    .sidebar-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .sidebar-user:hover { background: var(--surface-2); }
+    .sidebar-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--accent), #7DD3FC);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sidebar-user-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .sidebar-user-info span {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      line-height: 1.3;
+    }
+
+    /* === MAIN CONTENT === */
+    .main-content {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === TOP BAR === */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--border-default);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 57px;
+    }
+    .topbar-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--surface-0);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:hover { background: var(--surface-2); color: var(--text-primary); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* === SETTINGS CONTENT AREA === */
+    .settings-area {
+      flex: 1;
+      padding: 44px;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* === TAB BAR WITH SLIDING INDICATOR === */
+    .tab-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border-radius: var(--radius-lg);
+      padding: 3px;
+      position: relative;
+      margin-bottom: 40px;
+      gap: 0;
+    }
+    .tab-bar-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      background: var(--surface-0);
+      border-radius: 7px;
+      box-shadow: var(--shadow-tab);
+      transition: left 220ms var(--ease-overshoot), width 220ms var(--ease-overshoot);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      padding: 7px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      background: none;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+      user-select: none;
+    }
+    .tab-btn:hover { color: var(--text-secondary); }
+    .tab-btn.active { color: var(--text-primary); font-weight: 600; }
+
+    /* === SECTION === */
+    .settings-section {
+      display: none;
+      animation: sectionFadeIn 0.3s var(--ease-out);
+    }
+    .settings-section.active { display: block; }
+
+    @keyframes sectionFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+
+    /* === CARD === */
+    .card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-xs), var(--card-inner-glow);
+      margin-bottom: 28px;
+    }
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* === FORM FIELDS === */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .form-row.single { grid-template-columns: 1fr; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .input {
+      height: var(--input-height);
+      padding: 0 12px;
+      background: var(--surface-0);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+    }
+    .input::placeholder { color: var(--text-disabled); }
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    textarea.input {
+      height: auto;
+      padding: 10px 12px;
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.5;
+    }
+
+    /* === AVATAR UPLOAD === */
+    .avatar-upload {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .avatar-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-full);
+      border: 2px dashed var(--border-strong);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .avatar-circle:hover { border-color: var(--accent); }
+    .avatar-circle-initials {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      transition: opacity 0.15s ease;
+    }
+    .avatar-circle-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      border-radius: var(--radius-full);
+    }
+    .avatar-circle:hover .avatar-circle-overlay { opacity: 1; }
+    .avatar-circle:hover .avatar-circle-initials { opacity: 0.3; }
+    .avatar-circle-overlay span {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .avatar-info { display: flex; flex-direction: column; gap: 4px; }
+    .avatar-info-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .avatar-info-hint {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 15px; height: 15px; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 0 20px var(--accent-glow); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+    .btn-secondary:hover { background: var(--surface-3); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text-primary); }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-danger:hover { background: var(--red-hover); }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .btn-danger-outline:hover { background: var(--red-bg-subtle); }
+
+    .btn-sm { height: 30px; padding: 0 12px; font-size: 12px; }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    /* === THEME PICKER === */
+    .theme-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .theme-card {
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      background: var(--surface-0);
+    }
+    .theme-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .theme-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .theme-card-preview {
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    /* Light preview */
+    .theme-card-preview.light-preview {
+      background: #FAFAF8;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .theme-card-preview.light-preview::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 28%;
+      background: #F4F4F1;
+      border-right: 1px solid rgba(0,0,0,0.06);
+    }
+    .theme-card-preview.light-preview::after {
+      content: '';
+      position: absolute;
+      left: 36%; top: 20%;
+      width: 52%; height: 14%;
+      background: #EAEAE6;
+      border-radius: 3px;
+    }
+    /* Dark preview */
+    .theme-card-preview.dark-preview {
+      background: #111110;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .theme-card-preview.dark-preview::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 28%;
+      background: #191918;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .theme-card-preview.dark-preview::after {
+      content: '';
+      position: absolute;
+      left: 36%; top: 20%;
+      width: 52%; height: 14%;
+      background: #222221;
+      border-radius: 3px;
+    }
+    /* System preview */
+    .theme-card-preview.system-preview {
+      background: linear-gradient(135deg, #FAFAF8 50%, #111110 50%);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .theme-card-label {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 2px 0 6px;
+    }
+    .theme-card.selected .theme-card-label { color: var(--accent); }
+
+    /* === ACCENT COLOR PICKER === */
+    .color-picker-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .color-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+      border: 2px solid transparent;
+    }
+    .color-circle:hover { transform: scale(1.15); }
+    .color-circle.selected {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 3px var(--surface-0), 0 0 0 5px currentColor;
+    }
+    .color-orange { background: #F97316; color: #F97316; }
+    .color-amber { background: #F59E0B; color: #F59E0B; }
+    .color-sky { background: #0EA5E9; color: #0EA5E9; }
+    .color-emerald { background: #10B981; color: #10B981; }
+    .color-rose { background: #F43F5E; color: #F43F5E; }
+    .color-violet { background: #8B5CF6; color: #8B5CF6; }
+
+    /* === FONT SIZE SLIDER === */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slider-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--surface-3);
+      border-radius: var(--radius-full);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--accent-glow);
+      transition: transform 0.15s var(--ease-spring);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    /* === TOGGLE SWITCH === */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-text { display: flex; flex-direction: column; gap: 2px; flex: 1; padding-right: 16px; }
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .toggle-desc {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      line-height: 1.4;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .toggle input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-3);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-toggle);
+      transition: transform 0.25s var(--ease-spring), width 80ms ease;
+      pointer-events: none;
+    }
+    /* Active state */
+    .toggle input:checked ~ .toggle-track {
+      background: var(--accent);
+    }
+    .toggle input:checked ~ .toggle-thumb {
+      transform: translateX(20px);
+    }
+    /* Squish on press */
+    .toggle input:active ~ .toggle-thumb,
+    .toggle-track:active ~ .toggle-thumb {
+      width: 24px;
+    }
+    .toggle input:checked:active ~ .toggle-thumb,
+    .toggle input:checked ~ .toggle-track:active ~ .toggle-thumb {
+      width: 24px;
+      transform: translateX(16px);
+    }
+    /* Focus */
+    .toggle input:focus-visible ~ .toggle-track {
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Small toggle (for sidebar theme) */
+    .toggle-sm {
+      width: 36px;
+      height: 20px;
+    }
+    .toggle-sm .toggle-track { border-radius: 10px; }
+    .toggle-sm .toggle-thumb {
+      width: 16px;
+      height: 16px;
+    }
+    .toggle-sm input:checked ~ .toggle-thumb { transform: translateX(16px); }
+    .toggle-sm input:active ~ .toggle-thumb,
+    .toggle-sm .toggle-track:active ~ .toggle-thumb { width: 20px; }
+    .toggle-sm input:checked:active ~ .toggle-thumb,
+    .toggle-sm input:checked ~ .toggle-track:active ~ .toggle-thumb {
+      width: 20px;
+      transform: translateX(12px);
+    }
+
+    /* === SEGMENTED CONTROL === */
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      position: relative;
+      gap: 0;
+    }
+    .segmented-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      background: var(--surface-0);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-tab);
+      transition: left 200ms var(--ease-spring), width 200ms var(--ease-spring);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .segmented-btn {
+      position: relative;
+      z-index: 1;
+      padding: 5px 14px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      background: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+      user-select: none;
+    }
+    .segmented-btn:hover { color: var(--text-secondary); }
+    .segmented-btn.active { color: var(--text-primary); font-weight: 600; }
+
+    /* === INTEGRATIONS GRID === */
+    .integrations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .integration-card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-xs), var(--card-inner-glow);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+      cursor: default;
+    }
+    .integration-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover), var(--card-inner-glow);
+    }
+    .integration-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .integration-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .integration-icon.slack { background: #E8DEF8; color: #611f69; }
+    .integration-icon.github { background: var(--surface-2); color: var(--text-primary); }
+    .integration-icon.figma { background: #FCE4EC; color: #F24E1E; }
+    .integration-icon.linear { background: #E3F2FD; color: #5E6AD2; }
+    .integration-icon.notion { background: var(--surface-2); color: var(--text-primary); }
+    .integration-icon.gcal { background: #E8F5E9; color: #0F9D58; }
+
+    [data-theme="dark"] .integration-icon.slack { background: rgba(97, 31, 105, 0.20); color: #CE93D8; }
+    [data-theme="dark"] .integration-icon.figma { background: rgba(242, 78, 30, 0.15); color: #FF8A65; }
+    [data-theme="dark"] .integration-icon.linear { background: rgba(94, 106, 210, 0.15); color: #A5B4FC; }
+    [data-theme="dark"] .integration-icon.gcal { background: rgba(15, 157, 88, 0.15); color: #81C784; }
+
+    .integration-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+    }
+    .integration-status.connected {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+    .integration-status.disconnected {
+      background: var(--surface-2);
+      color: var(--text-tertiary);
+    }
+    .integration-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: currentColor;
+    }
+    .integration-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .integration-desc {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    /* === SECURITY: SESSION LIST === */
+    .session-list { list-style: none; }
+    .session-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .session-item:last-child { border-bottom: none; }
+    .session-info { display: flex; align-items: center; gap: 12px; }
+    .session-device-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+    .session-device-icon svg { width: 18px; height: 18px; }
+    .session-details { display: flex; flex-direction: column; gap: 1px; }
+    .session-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .session-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+    .session-current {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green-text);
+      background: var(--green-bg);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    /* === DANGER ZONE === */
+    .danger-zone {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-left: 3px solid var(--red);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      margin-top: 12px;
+    }
+    .danger-zone-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--red-text);
+      margin-bottom: 4px;
+    }
+    .danger-zone-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .danger-zone-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* === SECTION DIVIDER === */
+    .section-divider {
+      height: 1px;
+      background: var(--divider);
+      margin: 12px 0 36px;
+      border: none;
+    }
+
+    /* === FIELD ROW (horizontal label + control) === */
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .field-row-label { display: flex; flex-direction: column; gap: 2px; }
+    .field-row-label strong {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .field-row-label span {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* === SCROLL REVEAL === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1024px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .settings-area { padding: 28px; }
+    }
+    @media (max-width: 640px) {
+      .settings-area { padding: 20px; }
+      .tab-bar { overflow-x: auto; width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+      .integrations-grid { grid-template-columns: 1fr; }
+      .theme-picker { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">N</div>
+        <span class="sidebar-logo-text">Nexus</span>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Workspace</div>
+        <ul class="sidebar-nav">
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+            Dashboard
+          </a></li>
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+            Projects
+          </a></li>
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Tasks
+          </a></li>
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+            Calendar
+          </a></li>
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 011.037-.443 48.672 48.672 0 005.022-.439c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+            Messages
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Settings</div>
+        <ul class="sidebar-nav">
+          <li><a href="#" class="active">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            General
+          </a></li>
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            Members
+          </a></li>
+          <li><a href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+            Billing
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-theme-toggle">
+        <span class="sidebar-theme-label">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          Dark mode
+        </span>
+        <label class="toggle toggle-sm" aria-label="Toggle dark mode">
+          <input type="checkbox" id="theme-toggle-sidebar">
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">AR</div>
+          <div class="sidebar-user-info">
+            <strong>Alex Rivera</strong>
+            <span>alex@nexus.app</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <h1 class="topbar-title">Settings</h1>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Search" title="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          </button>
+          <button class="icon-btn" aria-label="Notifications" title="Notifications">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Settings Area -->
+      <div class="settings-area">
+
+        <!-- Tab Bar -->
+        <div class="tab-bar" role="tablist" aria-label="Settings sections">
+          <div class="tab-bar-indicator" id="tab-indicator"></div>
+          <button class="tab-btn active" role="tab" data-tab="profile" aria-selected="true" aria-controls="section-profile">Profile</button>
+          <button class="tab-btn" role="tab" data-tab="appearance" aria-selected="false" aria-controls="section-appearance">Appearance</button>
+          <button class="tab-btn" role="tab" data-tab="notifications" aria-selected="false" aria-controls="section-notifications">Notifications</button>
+          <button class="tab-btn" role="tab" data-tab="integrations" aria-selected="false" aria-controls="section-integrations">Integrations</button>
+          <button class="tab-btn" role="tab" data-tab="security" aria-selected="false" aria-controls="section-security">Security</button>
+          <button class="tab-btn" role="tab" data-tab="danger" aria-selected="false" aria-controls="section-danger">Danger Zone</button>
+        </div>
+
+        <!-- ===================== PROFILE SECTION ===================== -->
+        <section class="settings-section active" id="section-profile" role="tabpanel" aria-labelledby="tab-profile">
+          <h2 class="section-title">Profile</h2>
+          <p class="section-desc">Manage your personal information and how others see you in Nexus.</p>
+
+          <div class="card reveal">
+            <div class="card-title">Your Avatar</div>
+            <div class="card-desc">This is displayed across your workspace.</div>
+            <div class="avatar-upload">
+              <div class="avatar-circle" tabindex="0" role="button" aria-label="Change avatar">
+                <span class="avatar-circle-initials">AR</span>
+                <div class="avatar-circle-overlay"><span>Change</span></div>
+              </div>
+              <div class="avatar-info">
+                <span class="avatar-info-name">Alex Rivera</span>
+                <span class="avatar-info-hint">JPG, PNG or GIF. Max 2MB.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Personal Information</div>
+            <div class="card-desc">Update your name and contact details.</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="first-name">First name</label>
+                <input class="input" type="text" id="first-name" value="Alex" placeholder="First name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last-name">Last name</label>
+                <input class="input" type="text" id="last-name" value="Rivera" placeholder="Last name">
+              </div>
+            </div>
+
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="email">Email address</label>
+                <input class="input" type="email" id="email" value="alex@nexus.app" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="role">Role</label>
+                <input class="input" type="text" id="role" value="Product Lead" placeholder="Your role">
+              </div>
+            </div>
+
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="bio">Bio</label>
+                <textarea class="input" id="bio" rows="3" placeholder="A short bio about yourself...">Building the future of project management at Nexus. Previously at Linear and Stripe.</textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-primary">Save Changes</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== APPEARANCE SECTION ===================== -->
+        <section class="settings-section" id="section-appearance" role="tabpanel" aria-labelledby="tab-appearance">
+          <h2 class="section-title">Appearance</h2>
+          <p class="section-desc">Customize how Nexus looks and feels for you.</p>
+
+          <div class="card reveal">
+            <div class="card-title">Theme</div>
+            <div class="card-desc">Select your preferred color scheme.</div>
+            <div class="theme-picker">
+              <div class="theme-card selected" data-theme-choice="light" tabindex="0" role="radio" aria-checked="true" aria-label="Light theme">
+                <div class="theme-card-preview light-preview"></div>
+                <div class="theme-card-label">Light</div>
+              </div>
+              <div class="theme-card" data-theme-choice="dark" tabindex="0" role="radio" aria-checked="false" aria-label="Dark theme">
+                <div class="theme-card-preview dark-preview"></div>
+                <div class="theme-card-label">Dark</div>
+              </div>
+              <div class="theme-card" data-theme-choice="system" tabindex="0" role="radio" aria-checked="false" aria-label="System theme">
+                <div class="theme-card-preview system-preview"></div>
+                <div class="theme-card-label">System</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Accent Color</div>
+            <div class="card-desc">Pick the primary accent used for buttons, links, and highlights.</div>
+            <div class="color-picker-row">
+              <div class="color-circle color-sky selected" data-color="sky" tabindex="0" role="radio" aria-checked="true" aria-label="Sky"></div>
+              <div class="color-circle color-orange" data-color="orange" tabindex="0" role="radio" aria-checked="false" aria-label="Orange"></div>
+              <div class="color-circle color-amber" data-color="amber" tabindex="0" role="radio" aria-checked="false" aria-label="Amber"></div>
+              <div class="color-circle color-emerald" data-color="emerald" tabindex="0" role="radio" aria-checked="false" aria-label="Emerald"></div>
+              <div class="color-circle color-rose" data-color="rose" tabindex="0" role="radio" aria-checked="false" aria-label="Rose"></div>
+              <div class="color-circle color-violet" data-color="violet" tabindex="0" role="radio" aria-checked="false" aria-label="Violet"></div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Font Size</div>
+            <div class="card-desc">Adjust the base font size across the application.</div>
+            <div class="slider-group">
+              <div class="slider-header">
+                <span class="form-label">Interface Scale</span>
+                <span class="slider-value" id="font-size-val">14px</span>
+              </div>
+              <input type="range" min="12" max="18" value="14" step="1" id="font-size-slider" aria-label="Font size">
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== NOTIFICATIONS SECTION ===================== -->
+        <section class="settings-section" id="section-notifications" role="tabpanel" aria-labelledby="tab-notifications">
+          <h2 class="section-title">Notifications</h2>
+          <p class="section-desc">Decide what you want to be notified about and how.</p>
+
+          <div class="card reveal">
+            <div class="card-title">Email Notifications</div>
+            <div class="card-desc">Control which emails Nexus sends you.</div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Task assignments</span>
+                <span class="toggle-desc">Get notified when someone assigns a task to you.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked aria-label="Task assignments notifications">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Comments and mentions</span>
+                <span class="toggle-desc">Receive emails when someone mentions you or comments on your work.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked aria-label="Comments and mentions notifications">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Project updates</span>
+                <span class="toggle-desc">Weekly digest of project activity and milestones.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Project updates notifications">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Marketing emails</span>
+                <span class="toggle-desc">Product tips, feature announcements, and Nexus news.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Marketing emails">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Push Notifications</div>
+            <div class="card-desc">Manage desktop and mobile push alerts.</div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Desktop notifications</span>
+                <span class="toggle-desc">Show native notifications on your computer.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked aria-label="Desktop notifications">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Mobile push</span>
+                <span class="toggle-desc">Receive push notifications on your mobile device.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked aria-label="Mobile push notifications">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-label">Sound</span>
+                <span class="toggle-desc">Play a sound for incoming notifications.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Notification sounds">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Notification Frequency</div>
+            <div class="card-desc">How often should we batch your notifications?</div>
+            <div class="field-row">
+              <div class="field-row-label">
+                <strong>Digest frequency</strong>
+                <span>Group notifications and send them on a schedule.</span>
+              </div>
+              <div class="segmented-control" role="radiogroup" aria-label="Notification frequency" id="freq-control">
+                <div class="segmented-indicator" id="freq-indicator"></div>
+                <button class="segmented-btn active" data-freq="instant" role="radio" aria-checked="true">Instant</button>
+                <button class="segmented-btn" data-freq="hourly" role="radio" aria-checked="false">Hourly</button>
+                <button class="segmented-btn" data-freq="daily" role="radio" aria-checked="false">Daily</button>
+                <button class="segmented-btn" data-freq="weekly" role="radio" aria-checked="false">Weekly</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== INTEGRATIONS SECTION ===================== -->
+        <section class="settings-section" id="section-integrations" role="tabpanel" aria-labelledby="tab-integrations">
+          <h2 class="section-title">Integrations</h2>
+          <p class="section-desc">Connect your favorite tools to streamline your workflow.</p>
+
+          <div class="integrations-grid">
+            <div class="integration-card reveal">
+              <div class="integration-header">
+                <div class="integration-icon slack">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+                </div>
+                <span class="integration-status connected">
+                  <span class="integration-status-dot"></span>
+                  Connected
+                </span>
+              </div>
+              <div class="integration-name">Slack</div>
+              <div class="integration-desc">Get task updates and mentions delivered to your Slack channels.</div>
+              <button class="btn btn-danger-outline btn-sm">Disconnect</button>
+            </div>
+
+            <div class="integration-card reveal">
+              <div class="integration-header">
+                <div class="integration-icon github">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <span class="integration-status connected">
+                  <span class="integration-status-dot"></span>
+                  Connected
+                </span>
+              </div>
+              <div class="integration-name">GitHub</div>
+              <div class="integration-desc">Link pull requests and commits to your Nexus tasks automatically.</div>
+              <button class="btn btn-danger-outline btn-sm">Disconnect</button>
+            </div>
+
+            <div class="integration-card reveal">
+              <div class="integration-header">
+                <div class="integration-icon figma">
+                  <svg width="16" height="22" viewBox="0 0 38 57" fill="none"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 0 1-19 0z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/></svg>
+                </div>
+                <span class="integration-status disconnected">
+                  <span class="integration-status-dot"></span>
+                  Not connected
+                </span>
+              </div>
+              <div class="integration-name">Figma</div>
+              <div class="integration-desc">Embed Figma designs directly in tasks and project briefs.</div>
+              <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <div class="integration-card reveal">
+              <div class="integration-header">
+                <div class="integration-icon linear">
+                  <svg width="18" height="18" viewBox="0 0 100 100" fill="currentColor"><path d="M1.22541 61.5228c-.43086-.7266-.80032-1.4914-1.10477-2.2875L58.6769 0.67922c.7961.30445 1.561.67391 2.2876 1.10478L1.22541 61.5228zM.00189 46.8891c-.01247.4918-.01247.9853 0 1.4787L48.3682.00189c.4935-.01247.987-.01247 1.4805 0L.00189 46.8891zM2.5901 69.3327 69.3327 2.59009c.5073.43512.9914.89923 1.4512 1.39032L4.0287 70.736c-.49109-.4599-.95519-.9439-1.3903-1.4033h.0017zM7.09792 75.5765 75.5765 7.098c.4129.47344.8058.9648 1.1793 1.47303L8.57088 76.7557c-.50823-.3735-.99948-.7664-1.47296-1.1792zM13.1233 80.5765 80.5765 13.1233c.3305.41292.6454.83876.9447 1.27752L14.4008 81.5212c-.43876-.2993-.8646-.6142-1.2775-.9447zM20.6539 84.2648 84.2649 20.6539c.2357.37898.4593.7661.6709 1.16076L21.8147 84.9358c-.3947-.2117-.7818-.4352-1.1608-.6711zM29.8556 86.6892 86.6893 29.8556c.133.3564.2548.718.3651 1.0843L30.9399 87.0543c-.3663-.1103-.7279-.232-1.0843-.3651zM41.1987 87.6317c-1.222.1214-2.4611.1549-3.7021.0985L87.7303 37.4966c.0563 1.241.0229 2.4801-.0986 3.7021L41.1987 87.6317zM47.5494 86.8822 86.8822 47.5494c-.2043 1.143-.4998 2.2617-.8842 3.3494L50.8988 86.0007c-1.0877.3817-2.2064.677-3.3494.8815zM55.2575 84.0573 84.0573 55.2575c-.4358 1.0224-.9612 2.0022-1.5703 2.9312L58.1887 82.487c-.9289.6091-1.9088 1.1345-2.9312 1.5703zM61.944 79.9451l18.001-18.001c-.6487.8836-1.3713 1.7147-2.1622 2.4877L62.444 81.77c-.7397.7576-1.5375 1.4486-2.3872 2.0695l-.1128.1056zM68.0019 74.3058l6.3039-6.3039c-.5969.6645-1.2277 1.2953-1.8922 1.8922l-6.3039 6.3039c-.5969.6644-1.2277 1.2953-1.8922 1.8922l6.3039-6.3039-.5195.5195z"/></svg>
+                </div>
+                <span class="integration-status disconnected">
+                  <span class="integration-status-dot"></span>
+                  Not connected
+                </span>
+              </div>
+              <div class="integration-name">Linear</div>
+              <div class="integration-desc">Sync issues bi-directionally between Nexus and Linear.</div>
+              <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+
+            <div class="integration-card reveal">
+              <div class="integration-header">
+                <div class="integration-icon notion">
+                  <svg width="18" height="18" viewBox="0 0 100 100" fill="currentColor"><path d="M6.017 4.313l55.333-4.087c6.797-.583 8.543-.19 12.817 2.917l17.663 12.443c2.913 2.14 3.883 2.723 3.883 5.053v68.243c0 4.277-1.553 6.807-6.99 7.193L24.467 99.967c-4.08.193-6.023-.39-8.16-3.113L3.3 79.94c-2.333-3.113-3.3-5.443-3.3-8.167V11.113c0-3.497 1.553-6.413 6.017-6.8z" fill-rule="evenodd" stroke="currentColor" stroke-width="3" fill="none"/><path d="M61.35.227L6.017 4.313C1.553 4.7 0 7.617 0 11.113v60.66c0 2.723.967 5.053 3.3 8.167l13.007 16.913c2.137 2.723 4.08 3.307 8.16 3.113l64.257-3.89c5.433-.387 6.99-2.917 6.99-7.193V17.64c0-2.21-.832-2.813-3.28-4.627L75.517 1.14C71.233-1.96 69.487-2.347 62.69-1.763" fill="currentColor" opacity=".1"/><path d="M28.45 16.7l39.867-2.333c4.863-.467 6.11-.153 9.16 1.963l12.62 8.877c1.75 1.28 2.333 1.67 2.333 3.107v51.573c0 3.26-1.167 5.163-5.25 5.437l-46.287 2.723c-3.067.183-4.547-.31-6.133-2.33L24.367 72.35c-1.75-2.333-2.527-4.08-2.527-6.22V21.473c0-2.917 1.167-4.507 4.667-4.773h1.943z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="integration-status connected">
+                  <span class="integration-status-dot"></span>
+                  Connected
+                </span>
+              </div>
+              <div class="integration-name">Notion</div>
+              <div class="integration-desc">Import documents and sync knowledge base pages from Notion.</div>
+              <button class="btn btn-danger-outline btn-sm">Disconnect</button>
+            </div>
+
+            <div class="integration-card reveal">
+              <div class="integration-header">
+                <div class="integration-icon gcal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 3h-3V1.5a.75.75 0 00-1.5 0V3h-6V1.5a.75.75 0 00-1.5 0V3h-3A2.25 2.25 0 002.25 5.25v13.5A2.25 2.25 0 004.5 21h15a2.25 2.25 0 002.25-2.25V5.25A2.25 2.25 0 0019.5 3zM4.5 4.5h15a.75.75 0 01.75.75V7.5H3.75V5.25a.75.75 0 01.75-.75zM19.5 19.5h-15a.75.75 0 01-.75-.75V9h16.5v9.75a.75.75 0 01-.75.75z"/><path d="M7.5 12h3v3h-3z"/></svg>
+                </div>
+                <span class="integration-status disconnected">
+                  <span class="integration-status-dot"></span>
+                  Not connected
+                </span>
+              </div>
+              <div class="integration-name">Google Calendar</div>
+              <div class="integration-desc">See your calendar events alongside your tasks and deadlines.</div>
+              <button class="btn btn-primary btn-sm">Connect</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SECURITY SECTION ===================== -->
+        <section class="settings-section" id="section-security" role="tabpanel" aria-labelledby="tab-security">
+          <h2 class="section-title">Security</h2>
+          <p class="section-desc">Protect your account with a strong password and two-factor authentication.</p>
+
+          <div class="card reveal">
+            <div class="card-title">Change Password</div>
+            <div class="card-desc">Use a strong, unique password you do not use elsewhere.</div>
+
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="current-pw">Current password</label>
+                <input class="input" type="password" id="current-pw" placeholder="Enter current password">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="new-pw">New password</label>
+                <input class="input" type="password" id="new-pw" placeholder="At least 12 characters">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirm-pw">Confirm new password</label>
+                <input class="input" type="password" id="confirm-pw" placeholder="Repeat new password">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary">Update Password</button>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Two-Factor Authentication</div>
+            <div class="card-desc">Add an extra layer of security to your account.</div>
+
+            <div class="toggle-row" style="border-bottom: none;">
+              <div class="toggle-text">
+                <span class="toggle-label">Enable 2FA</span>
+                <span class="toggle-desc">Use an authenticator app to generate one-time codes when signing in.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Enable two-factor authentication">
+                <span class="toggle-track"></span>
+                <span class="toggle-thumb"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Active Sessions</div>
+            <div class="card-desc">These devices are currently signed in to your account.</div>
+
+            <ul class="session-list">
+              <li class="session-item">
+                <div class="session-info">
+                  <div class="session-device-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z"/></svg>
+                  </div>
+                  <div class="session-details">
+                    <span class="session-name">MacBook Pro -- Chrome</span>
+                    <span class="session-meta">San Francisco, CA -- Last active: Just now</span>
+                  </div>
+                </div>
+                <span class="session-current">Current</span>
+              </li>
+              <li class="session-item">
+                <div class="session-info">
+                  <div class="session-device-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+                  </div>
+                  <div class="session-details">
+                    <span class="session-name">iPhone 15 Pro -- Nexus App</span>
+                    <span class="session-meta">San Francisco, CA -- Feb 12, 2026</span>
+                  </div>
+                </div>
+                <button class="btn btn-ghost btn-sm">Sign out</button>
+              </li>
+              <li class="session-item">
+                <div class="session-info">
+                  <div class="session-device-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z"/></svg>
+                  </div>
+                  <div class="session-details">
+                    <span class="session-name">Windows PC -- Firefox</span>
+                    <span class="session-meta">New York, NY -- Feb 10, 2026</span>
+                  </div>
+                </div>
+                <button class="btn btn-ghost btn-sm">Sign out</button>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===================== DANGER ZONE SECTION ===================== -->
+        <section class="settings-section" id="section-danger" role="tabpanel" aria-labelledby="tab-danger">
+          <h2 class="section-title">Danger Zone</h2>
+          <p class="section-desc">Irreversible actions that affect your account. Proceed with care.</p>
+
+          <div class="danger-zone reveal">
+            <div class="danger-zone-title">Delete Account</div>
+            <div class="danger-zone-desc">
+              Permanently delete your Nexus account and all associated data. This includes all projects,
+              tasks, comments, and file uploads. This action cannot be undone and your data cannot be recovered.
+            </div>
+            <div class="danger-zone-actions">
+              <button class="btn btn-danger">Delete My Account</button>
+              <button class="btn btn-ghost">Learn more</button>
+            </div>
+          </div>
+
+          <div class="danger-zone reveal" style="margin-top: 16px;">
+            <div class="danger-zone-title">Transfer Ownership</div>
+            <div class="danger-zone-desc">
+              Transfer ownership of this workspace to another admin. You will lose all owner
+              privileges and cannot undo this action without the new owner's approval.
+            </div>
+            <div class="danger-zone-actions">
+              <button class="btn btn-danger-outline">Transfer Workspace</button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /settings-area -->
+    </main>
+  </div>
+
+  <script>
+    /* ============================================
+       NEXUS SETTINGS — Interactive Behavior
+       ============================================ */
+    (function () {
+      'use strict';
+
+      // --- Theme Management ---
+      const html = document.documentElement;
+      const sidebarToggle = document.getElementById('theme-toggle-sidebar');
+      const themeCards = document.querySelectorAll('.theme-card');
+      let themeMode = 'light'; // 'light', 'dark', 'system'
+
+      function getSystemTheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function applyTheme(mode) {
+        themeMode = mode;
+        let resolved = mode === 'system' ? getSystemTheme() : mode;
+        html.setAttribute('data-theme', resolved);
+        sidebarToggle.checked = resolved === 'dark';
+
+        // Update theme cards
+        themeCards.forEach(function (card) {
+          let choice = card.getAttribute('data-theme-choice');
+          card.classList.toggle('selected', choice === mode);
+          card.setAttribute('aria-checked', choice === mode ? 'true' : 'false');
+        });
+      }
+
+      // Theme cards click
+      themeCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          applyTheme(card.getAttribute('data-theme-choice'));
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            applyTheme(card.getAttribute('data-theme-choice'));
+          }
+        });
+      });
+
+      // Sidebar toggle
+      sidebarToggle.addEventListener('change', function () {
+        applyTheme(this.checked ? 'dark' : 'light');
+      });
+
+      // System theme change listener
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        if (themeMode === 'system') applyTheme('system');
+      });
+
+      // Initialize: detect from system
+      applyTheme('light');
+
+
+      // --- Tab Bar with Sliding Indicator ---
+      const tabBar = document.querySelector('.tab-bar');
+      const tabBtns = tabBar.querySelectorAll('.tab-btn');
+      const tabIndicator = document.getElementById('tab-indicator');
+      const sections = document.querySelectorAll('.settings-section');
+
+      function updateTabIndicator(btn) {
+        let rect = btn.getBoundingClientRect();
+        let barRect = tabBar.getBoundingClientRect();
+        tabIndicator.style.left = (rect.left - barRect.left) + 'px';
+        tabIndicator.style.width = rect.width + 'px';
+      }
+
+      function switchTab(btn) {
+        // Update active tab button
+        tabBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        // Slide indicator
+        updateTabIndicator(btn);
+
+        // Show correct section
+        let tabName = btn.getAttribute('data-tab');
+        sections.forEach(function (s) {
+          s.classList.remove('active');
+        });
+        let target = document.getElementById('section-' + tabName);
+        if (target) {
+          target.classList.add('active');
+          // Re-trigger reveal animations within the section
+          triggerReveals(target);
+        }
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn); });
+      });
+
+      // Initial indicator position
+      requestAnimationFrame(function () {
+        let activeBtn = tabBar.querySelector('.tab-btn.active');
+        if (activeBtn) updateTabIndicator(activeBtn);
+      });
+
+      // Recalculate on resize
+      window.addEventListener('resize', function () {
+        let activeBtn = tabBar.querySelector('.tab-btn.active');
+        if (activeBtn) updateTabIndicator(activeBtn);
+        // Also update segmented indicator
+        updateSegmentedIndicator();
+      });
+
+
+      // --- Segmented Control (Notification Frequency) ---
+      const freqControl = document.getElementById('freq-control');
+      const freqIndicator = document.getElementById('freq-indicator');
+      const freqBtns = freqControl ? freqControl.querySelectorAll('.segmented-btn') : [];
+
+      function updateSegmentedIndicator() {
+        if (!freqControl) return;
+        let activeBtn = freqControl.querySelector('.segmented-btn.active');
+        if (!activeBtn) return;
+        let rect = activeBtn.getBoundingClientRect();
+        let barRect = freqControl.getBoundingClientRect();
+        freqIndicator.style.left = (rect.left - barRect.left) + 'px';
+        freqIndicator.style.width = rect.width + 'px';
+      }
+
+      freqBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          freqBtns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-checked', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-checked', 'true');
+          updateSegmentedIndicator();
+        });
+      });
+
+      // Initial segmented position (after DOM is ready)
+      requestAnimationFrame(function () {
+        updateSegmentedIndicator();
+      });
+
+
+      // --- Accent Color Picker ---
+      const colorCircles = document.querySelectorAll('.color-circle');
+
+      colorCircles.forEach(function (circle) {
+        circle.addEventListener('click', function () {
+          colorCircles.forEach(function (c) {
+            c.classList.remove('selected');
+            c.setAttribute('aria-checked', 'false');
+          });
+          circle.classList.add('selected');
+          circle.setAttribute('aria-checked', 'true');
+        });
+        circle.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            circle.click();
+          }
+        });
+      });
+
+
+      // --- Font Size Slider ---
+      const fontSlider = document.getElementById('font-size-slider');
+      const fontVal = document.getElementById('font-size-val');
+
+      if (fontSlider) {
+        fontSlider.addEventListener('input', function () {
+          fontVal.textContent = this.value + 'px';
+        });
+      }
+
+
+      // --- Scroll Reveal Animation ---
+      function triggerReveals(container) {
+        let items = (container || document).querySelectorAll('.reveal');
+        items.forEach(function (el, i) {
+          el.classList.remove('visible');
+          // Stagger the animation
+          setTimeout(function () {
+            el.classList.add('visible');
+          }, 60 * i);
+        });
+      }
+
+      // Initial reveal for the active section
+      triggerReveals(document.querySelector('.settings-section.active'));
+
+
+      // --- Button press feedback (subtle scale) is handled by CSS :active ---
+
+
+      // --- Keyboard navigation for tabs ---
+      tabBar.addEventListener('keydown', function (e) {
+        let tabs = Array.from(tabBtns);
+        let current = tabs.indexOf(document.activeElement);
+        if (current < 0) return;
+
+        let next = current;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          next = (current + 1) % tabs.length;
+          e.preventDefault();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          next = (current - 1 + tabs.length) % tabs.length;
+          e.preventDefault();
+        } else if (e.key === 'Home') {
+          next = 0;
+          e.preventDefault();
+        } else if (e.key === 'End') {
+          next = tabs.length - 1;
+          e.preventDefault();
+        }
+
+        if (next !== current) {
+          tabs[next].focus();
+          switchTab(tabs[next]);
+        }
+      });
+
+
+    })();
+  </script>
+</body>
+</html>
