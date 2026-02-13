@@ -27,40 +27,35 @@
       --text-tertiary: #8D8C88;
       --text-quaternary: #B5B4B0;
 
-      --border-default: rgba(0, 0, 0, 0.08);
-      --border-subtle: rgba(0, 0, 0, 0.05);
-      --border-strong: rgba(0, 0, 0, 0.14);
+      --border-default: rgba(0, 0, 0, 0.06);
+      --border-subtle: rgba(0, 0, 0, 0.04);
+      --border-strong: rgba(0, 0, 0, 0.12);
 
       --accent: #0EA5E9;
-      --accent-light: #38BDF8;
       --accent-dark: #0284C7;
-      --accent-glow: rgba(14, 165, 233, 0.35);
       --accent-bg: rgba(14, 165, 233, 0.08);
       --accent-bg-hover: rgba(14, 165, 233, 0.12);
 
       --status-success: #34D399;
       --status-success-text: #047857;
-      --status-success-bg: rgba(52, 211, 153, 0.15);
+      --status-success-bg: rgba(52, 211, 153, 0.12);
       --status-danger: #FB7185;
       --status-danger-text: #BE123C;
-      --status-danger-bg: rgba(251, 113, 133, 0.15);
+      --status-danger-bg: rgba(251, 113, 133, 0.12);
       --status-warning: #FBBF24;
       --status-warning-text: #A16207;
-      --status-warning-bg: rgba(251, 191, 36, 0.15);
+      --status-warning-bg: rgba(251, 191, 36, 0.12);
       --status-info: #0EA5E9;
       --status-info-text: #0369A1;
-      --status-info-bg: rgba(14, 165, 233, 0.15);
+      --status-info-bg: rgba(14, 165, 233, 0.12);
 
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
-      --shadow-md: 0 2px 4px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
-      --shadow-lg: 0 4px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.08), 0 16px 48px rgba(0,0,0,0.04);
-      --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.05);
-      --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.08);
+      --card-border: rgba(0, 0, 0, 0.06);
+      --card-hover-border: rgba(0, 0, 0, 0.12);
+      --card-hover-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 
-      --inner-glow: inset 0 1px 0 0 rgba(255,255,255,0.8);
       --radius-sm: 8px;
       --radius-md: 12px;
-      --radius-lg: 16px;
+      --radius-lg: 12px;
       --radius-pill: 999px;
 
       --sidebar-width: 240px;
@@ -77,16 +72,14 @@
       --scrollbar-thumb: rgba(0, 0, 0, 0.15);
       --scrollbar-track: transparent;
 
-      --noise-opacity: 0.03;
-
       color-scheme: light;
     }
 
     /* --- Palette: Dark --- */
     [data-theme="dark"] {
       --bg-root: #111110;
-      --bg-sidebar: #1A1A18;
-      --bg-surface-1: #1E1E1C;
+      --bg-sidebar: #1E1E1C;
+      --bg-surface-1: #1A1A18;
       --bg-surface-2: #262624;
       --bg-surface-3: #2E2E2C;
 
@@ -101,7 +94,6 @@
 
       --accent-bg: rgba(14, 165, 233, 0.12);
       --accent-bg-hover: rgba(14, 165, 233, 0.18);
-      --accent-glow: rgba(14, 165, 233, 0.25);
 
       --status-success-text: #6EE7B7;
       --status-success-bg: rgba(52, 211, 153, 0.12);
@@ -112,13 +104,10 @@
       --status-info-text: #7DD3FC;
       --status-info-bg: rgba(14, 165, 233, 0.12);
 
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
-      --shadow-md: 0 2px 4px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.3);
-      --shadow-lg: 0 4px 8px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4), 0 16px 48px rgba(0,0,0,0.2);
-      --shadow-card: 0 1px 2px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.05);
-      --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --card-hover-border: rgba(255, 255, 255, 0.12);
+      --card-hover-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 
-      --inner-glow: inset 0 1px 0 0 rgba(255,255,255,0.06);
       --row-divider: rgba(255, 255, 255, 0.06);
       --selection-bg: rgba(14, 165, 233, 0.30);
       --selection-text: #EDEDEA;
@@ -155,20 +144,7 @@
       line-height: 1.5;
       overflow: hidden;
       height: 100vh;
-      transition: background-color 300ms ease, color 300ms ease;
-    }
-
-    /* Noise overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: var(--noise-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 180px 180px;
+      transition: background-color 150ms ease, color 150ms ease;
     }
 
     /* Custom scrollbar */
@@ -176,13 +152,16 @@
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: var(--scrollbar-track);
     }
+
     ::-webkit-scrollbar-thumb {
       background: var(--scrollbar-thumb);
       border-radius: 3px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: var(--scrollbar-thumb);
       opacity: 0.8;
@@ -230,7 +209,7 @@
       border-right: 1px solid var(--border-default);
       display: flex;
       flex-direction: column;
-      transition: width 200ms ease, min-width 200ms ease;
+      transition: width 150ms ease, min-width 150ms ease;
       position: relative;
       z-index: 100;
       overflow: hidden;
@@ -252,13 +231,12 @@
     .sidebar-logo {
       width: 28px;
       height: 28px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      background: var(--accent);
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 1px 3px var(--accent-glow);
     }
 
     .sidebar-logo svg {
@@ -298,9 +276,8 @@
       justify-content: center;
       cursor: pointer;
       opacity: 0;
-      transition: opacity 150ms ease, transform 80ms ease, background 80ms ease;
+      transition: opacity 150ms ease, background-color 150ms ease;
       z-index: 110;
-      box-shadow: var(--shadow-sm);
     }
 
     .sidebar:hover .sidebar-collapse-btn {
@@ -311,15 +288,11 @@
       background: var(--bg-surface-2);
     }
 
-    .sidebar-collapse-btn:active {
-      transform: scale(0.92);
-    }
-
     .sidebar-collapse-btn svg {
       width: 12px;
       height: 12px;
       color: var(--text-tertiary);
-      transition: transform 200ms ease;
+      transition: transform 150ms ease;
     }
 
     .sidebar.collapsed .sidebar-collapse-btn svg {
@@ -344,7 +317,7 @@
       white-space: nowrap;
       overflow: hidden;
       opacity: 1;
-      transition: opacity 150ms ease, height 200ms ease, padding 200ms ease;
+      transition: opacity 150ms ease, height 150ms ease, padding 150ms ease;
     }
 
     .sidebar.collapsed .nav-section-label {
@@ -365,7 +338,7 @@
       font-weight: 500;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: background 80ms ease, color 80ms ease;
+      transition: background-color 150ms ease, color 150ms ease;
       white-space: nowrap;
       overflow: hidden;
       text-decoration: none;
@@ -375,11 +348,6 @@
     .nav-item:hover {
       background: var(--border-subtle);
       color: var(--text-primary);
-    }
-
-    .nav-item:active {
-      transform: scale(0.98);
-      transition: transform 80ms ease;
     }
 
     .nav-item.active {
@@ -454,7 +422,7 @@
       padding: 6px 10px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: background 80ms ease;
+      transition: background-color 150ms ease;
       overflow: hidden;
     }
 
@@ -466,7 +434,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      background: #0EA5E9;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -541,7 +509,7 @@
     .breadcrumb-item {
       color: var(--text-tertiary);
       text-decoration: none;
-      transition: color 80ms ease;
+      transition: color 150ms ease;
     }
 
     .breadcrumb-item:hover {
@@ -579,7 +547,7 @@
       font-size: 13px;
       font-family: var(--font-sans);
       color: var(--text-primary);
-      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
 
     .search-input::placeholder {
@@ -590,7 +558,6 @@
       outline: none;
       background: var(--bg-surface-1);
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-bg);
     }
 
     .search-icon {
@@ -637,18 +604,13 @@
       background: transparent;
       cursor: pointer;
       color: var(--text-secondary);
-      transition: background 80ms ease, color 80ms ease;
+      transition: background-color 150ms ease, color 150ms ease;
       position: relative;
     }
 
     .topbar-icon-btn:hover {
       background: var(--border-subtle);
       color: var(--text-primary);
-    }
-
-    .topbar-icon-btn:active {
-      transform: scale(0.98);
-      transition: transform 80ms ease;
     }
 
     .topbar-icon-btn svg {
@@ -665,8 +627,8 @@
       position: absolute;
       top: 7px;
       right: 7px;
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--status-danger);
       border: 1.5px solid var(--bg-root);
@@ -676,7 +638,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      background: #0EA5E9;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -684,12 +646,13 @@
       font-weight: 700;
       color: #fff;
       cursor: pointer;
-      transition: box-shadow 150ms ease;
+      transition: border-color 150ms ease;
       margin-left: 4px;
+      border: 2px solid transparent;
     }
 
     .topbar-avatar:hover {
-      box-shadow: 0 0 0 2px var(--bg-root), 0 0 0 4px var(--accent);
+      border-color: var(--accent);
     }
 
     /* Theme toggle */
@@ -704,17 +667,12 @@
       background: transparent;
       cursor: pointer;
       color: var(--text-secondary);
-      transition: background 80ms ease, color 80ms ease;
+      transition: background-color 150ms ease, color 150ms ease;
     }
 
     .theme-toggle:hover {
       background: var(--border-subtle);
       color: var(--text-primary);
-    }
-
-    .theme-toggle:active {
-      transform: scale(0.98);
-      transition: transform 80ms ease;
     }
 
     .theme-toggle svg {
@@ -789,31 +747,24 @@
       font-family: var(--font-sans);
       cursor: pointer;
       border: none;
-      transition: background 80ms ease, box-shadow 80ms ease, transform 80ms ease;
+      transition: background-color 150ms ease, border-color 150ms ease;
       user-select: none;
       white-space: nowrap;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 1px 2px rgba(14, 165, 233, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
     }
 
     .btn-primary:hover {
       background: var(--accent-dark);
-      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255,255,255,0.15);
     }
 
     .btn-secondary {
       background: var(--bg-surface-1);
       color: var(--text-primary);
       border: 1px solid var(--border-default);
-      box-shadow: var(--shadow-sm);
     }
 
     .btn-secondary:hover {
@@ -845,24 +796,13 @@
       background: var(--bg-surface-1);
       border-radius: var(--radius-lg);
       padding: 28px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow 200ms ease, transform 200ms ease;
-    }
-
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--inner-glow);
-      pointer-events: none;
+      border: 1px solid var(--card-border);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
     .stat-card:hover {
-      box-shadow: var(--shadow-card-hover);
-      transform: translateY(-1px);
+      border-color: var(--card-hover-border);
+      box-shadow: var(--card-hover-shadow);
     }
 
     .stat-label {
@@ -936,6 +876,10 @@
       stroke-linejoin: round;
     }
 
+    .stat-sparkline-area {
+      opacity: 0.10;
+    }
+
     /* ============================================================
        CHART + ACTIVITY 2-COL
        ============================================================ */
@@ -949,19 +893,14 @@
     .panel {
       background: var(--bg-surface-1);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      position: relative;
+      border: 1px solid var(--card-border);
       overflow: hidden;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
-    .panel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--inner-glow);
-      pointer-events: none;
-      z-index: 1;
+    .panel:hover {
+      border-color: var(--card-hover-border);
+      box-shadow: var(--card-hover-shadow);
     }
 
     .panel-header {
@@ -996,7 +935,7 @@
       border: none;
       background: transparent;
       font-family: var(--font-sans);
-      transition: color 80ms ease, background 80ms ease;
+      transition: color 150ms ease, background-color 150ms ease;
     }
 
     .panel-tab:hover {
@@ -1006,7 +945,6 @@
     .panel-tab.active {
       background: var(--bg-surface-1);
       color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
     }
 
     /* Chart */
@@ -1046,7 +984,8 @@
     }
 
     .chart-area-fill {
-      opacity: 0.18;
+      fill: var(--accent);
+      opacity: 0.08;
     }
 
     /* Activity feed */
@@ -1139,11 +1078,19 @@
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 11px;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: var(--radius-pill);
+    }
+
+    .status-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .badge-success {
@@ -1151,9 +1098,17 @@
       color: var(--status-success-text);
     }
 
+    .badge-success::before {
+      background: var(--status-success);
+    }
+
     .badge-danger {
       background: var(--status-danger-bg);
       color: var(--status-danger-text);
+    }
+
+    .badge-danger::before {
+      background: var(--status-danger);
     }
 
     .badge-warning {
@@ -1161,9 +1116,17 @@
       color: var(--status-warning-text);
     }
 
+    .badge-warning::before {
+      background: var(--status-warning);
+    }
+
     .badge-info {
       background: var(--status-info-bg);
       color: var(--status-info-text);
+    }
+
+    .badge-info::before {
+      background: var(--status-info);
     }
 
     /* ============================================================
@@ -1172,19 +1135,14 @@
     .table-panel {
       background: var(--bg-surface-1);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
+      border: 1px solid var(--card-border);
       overflow: hidden;
-      position: relative;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
-    .table-panel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--inner-glow);
-      pointer-events: none;
-      z-index: 1;
+    .table-panel:hover {
+      border-color: var(--card-hover-border);
+      box-shadow: var(--card-hover-shadow);
     }
 
     .table-header {
@@ -1231,7 +1189,7 @@
     }
 
     tbody tr {
-      transition: background 80ms ease;
+      transition: background-color 150ms ease;
     }
 
     tbody tr:hover {
@@ -1315,8 +1273,8 @@
     .progress-bar-fill {
       height: 100%;
       border-radius: 3px;
-      background: linear-gradient(90deg, var(--accent), #FB923C);
-      transition: width 300ms ease;
+      background: var(--accent);
+      transition: width 150ms ease;
     }
 
     .progress-bar-text {
@@ -1331,7 +1289,7 @@
       display: flex;
       gap: 4px;
       opacity: 0;
-      transition: opacity 120ms ease;
+      transition: opacity 150ms ease;
     }
 
     tbody tr:hover .table-actions {
@@ -1349,16 +1307,12 @@
       background: transparent;
       cursor: pointer;
       color: var(--text-tertiary);
-      transition: background 80ms ease, color 80ms ease;
+      transition: background-color 150ms ease, color 150ms ease;
     }
 
     .table-action-btn:hover {
       background: var(--bg-surface-2);
       color: var(--text-primary);
-    }
-
-    .table-action-btn:active {
-      transform: scale(0.95);
     }
 
     .table-action-btn svg {
@@ -1379,8 +1333,8 @@
     }
 
     .table-status-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -1413,10 +1367,14 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       color: var(--text-tertiary);
-      transition: color 80ms ease;
+      transition: color 150ms ease;
       border: none;
       background: transparent;
       font-family: var(--font-sans);
+    }
+
+    .mobile-tab-item:hover {
+      color: var(--text-secondary);
     }
 
     .mobile-tab-item.active {
@@ -1647,13 +1605,7 @@
                 </span>
               </div>
               <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="0,28 10,24 20,26 30,18 40,22 50,14 60,16 70,10 80,12 90,6 100,8 110,4 120,2 120,36 0,36" fill="url(#sparkGrad1)"/>
+                <polygon class="stat-sparkline-area" points="0,28 10,24 20,26 30,18 40,22 50,14 60,16 70,10 80,12 90,6 100,8 110,4 120,2 120,36 0,36" fill="var(--accent)"/>
                 <polyline points="0,28 10,24 20,26 30,18 40,22 50,14 60,16 70,10 80,12 90,6 100,8 110,4 120,2" stroke="var(--accent)" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
               </svg>
             </article>
@@ -1669,13 +1621,7 @@
                 </span>
               </div>
               <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#34D399" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="0,30 10,28 20,22 30,26 40,18 50,20 60,12 70,16 80,8 90,10 100,6 110,8 120,4 120,36 0,36" fill="url(#sparkGrad2)"/>
+                <polygon class="stat-sparkline-area" points="0,30 10,28 20,22 30,26 40,18 50,20 60,12 70,16 80,8 90,10 100,6 110,8 120,4 120,36 0,36" fill="#34D399"/>
                 <polyline points="0,30 10,28 20,22 30,26 40,18 50,20 60,12 70,16 80,8 90,10 100,6 110,8 120,4" stroke="#34D399" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
               </svg>
             </article>
@@ -1691,13 +1637,7 @@
                 </span>
               </div>
               <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sparkGrad3" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FB7185" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="0,8 10,10 20,6 30,12 40,14 50,10 60,18 70,14 80,20 90,22 100,18 110,26 120,24 120,36 0,36" fill="url(#sparkGrad3)"/>
+                <polygon class="stat-sparkline-area" points="0,8 10,10 20,6 30,12 40,14 50,10 60,18 70,14 80,20 90,22 100,18 110,26 120,24 120,36 0,36" fill="#FB7185"/>
                 <polyline points="0,8 10,10 20,6 30,12 40,14 50,10 60,18 70,14 80,20 90,22 100,18 110,26 120,24" stroke="#FB7185" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
               </svg>
             </article>
@@ -1713,13 +1653,7 @@
                 </span>
               </div>
               <svg class="stat-sparkline" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sparkGrad4" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="0,26 10,22 20,28 30,20 40,16 50,22 60,14 70,18 80,10 90,14 100,8 110,6 120,4 120,36 0,36" fill="url(#sparkGrad4)"/>
+                <polygon class="stat-sparkline-area" points="0,26 10,22 20,28 30,20 40,16 50,22 60,14 70,18 80,10 90,14 100,8 110,6 120,4 120,36 0,36" fill="#FBBF24"/>
                 <polyline points="0,26 10,22 20,28 30,20 40,16 50,22 60,14 70,18 80,10 90,14 100,8 110,6 120,4" stroke="#FBBF24" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
               </svg>
             </article>
@@ -1739,13 +1673,6 @@
               </div>
               <div class="chart-area">
                 <svg class="chart-svg" viewBox="0 0 660 220" preserveAspectRatio="none" role="img" aria-label="Revenue line chart showing upward trend from Monday to Saturday">
-                  <defs>
-                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18"/>
-                      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-
                   <!-- Grid lines -->
                   <line x1="40" y1="30" x2="640" y2="30" class="chart-grid-line" stroke-opacity="0.06"/>
                   <line x1="40" y1="70" x2="640" y2="70" class="chart-grid-line" stroke-opacity="0.06"/>
@@ -1768,10 +1695,9 @@
                   <text x="480" y="212" text-anchor="middle" class="chart-label">Fri</text>
                   <text x="580" y="212" text-anchor="middle" class="chart-label">Sat</text>
 
-                  <!-- Area fill -->
+                  <!-- Area fill (flat solid color, low opacity) -->
                   <polygon
                     points="80,150 180,110 280,130 380,70 480,90 580,40 580,190 80,190"
-                    fill="url(#chartFill)"
                     class="chart-area-fill"
                   />
 
@@ -1787,7 +1713,7 @@
                   <circle cx="280" cy="130" r="4" class="chart-dot"/>
                   <circle cx="380" cy="70" r="4" class="chart-dot"/>
                   <circle cx="480" cy="90" r="4" class="chart-dot"/>
-                  <circle cx="580" cy="40" r="4.5" class="chart-dot" style="filter: drop-shadow(0 0 4px var(--accent-glow))"/>
+                  <circle cx="580" cy="40" r="4.5" class="chart-dot"/>
                 </svg>
               </div>
             </section>
@@ -1801,7 +1727,7 @@
               <div class="activity-feed">
                 <div class="activity-item">
                   <div class="activity-timeline">
-                    <div class="activity-avatar" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
+                    <div class="activity-avatar" style="background:#0EA5E9">MR</div>
                     <div class="activity-line" aria-hidden="true"></div>
                   </div>
                   <div class="activity-body">
@@ -1817,7 +1743,7 @@
 
                 <div class="activity-item">
                   <div class="activity-timeline">
-                    <div class="activity-avatar" style="background:linear-gradient(135deg,#F472B6,#EC4899)">SL</div>
+                    <div class="activity-avatar" style="background:#EC4899">SL</div>
                     <div class="activity-line" aria-hidden="true"></div>
                   </div>
                   <div class="activity-body">
@@ -1833,7 +1759,7 @@
 
                 <div class="activity-item">
                   <div class="activity-timeline">
-                    <div class="activity-avatar" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                    <div class="activity-avatar" style="background:#10B981">JC</div>
                     <div class="activity-line" aria-hidden="true"></div>
                   </div>
                   <div class="activity-body">
@@ -1849,7 +1775,7 @@
 
                 <div class="activity-item">
                   <div class="activity-timeline">
-                    <div class="activity-avatar" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)">AK</div>
+                    <div class="activity-avatar" style="background:#F59E0B">AK</div>
                     <div class="activity-line" aria-hidden="true"></div>
                   </div>
                   <div class="activity-body">
@@ -1865,7 +1791,7 @@
 
                 <div class="activity-item">
                   <div class="activity-timeline">
-                    <div class="activity-avatar" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                    <div class="activity-avatar" style="background:#7C3AED">OP</div>
                   </div>
                   <div class="activity-body">
                     <div class="activity-text">
@@ -1922,9 +1848,9 @@
                     </td>
                     <td>
                       <div class="table-member-stack">
-                        <div class="table-member" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#F472B6,#EC4899)">SL</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                        <div class="table-member" style="background:#0EA5E9">MR</div>
+                        <div class="table-member" style="background:#EC4899">SL</div>
+                        <div class="table-member" style="background:#10B981">JC</div>
                       </div>
                     </td>
                     <td>
@@ -1963,8 +1889,8 @@
                     </td>
                     <td>
                       <div class="table-member-stack">
-                        <div class="table-member" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)">AK</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                        <div class="table-member" style="background:#F59E0B">AK</div>
+                        <div class="table-member" style="background:#7C3AED">OP</div>
                       </div>
                     </td>
                     <td>
@@ -2003,10 +1929,10 @@
                     </td>
                     <td>
                       <div class="table-member-stack">
-                        <div class="table-member" style="background:linear-gradient(135deg,#F472B6,#EC4899)">SL</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
+                        <div class="table-member" style="background:#EC4899">SL</div>
+                        <div class="table-member" style="background:#0EA5E9">MR</div>
+                        <div class="table-member" style="background:#10B981">JC</div>
+                        <div class="table-member" style="background:#7C3AED">OP</div>
                       </div>
                     </td>
                     <td>
@@ -2045,8 +1971,8 @@
                     </td>
                     <td>
                       <div class="table-member-stack">
-                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#FBBF24,#F59E0B)">AK</div>
+                        <div class="table-member" style="background:#10B981">JC</div>
+                        <div class="table-member" style="background:#F59E0B">AK</div>
                       </div>
                     </td>
                     <td>
@@ -2085,9 +2011,9 @@
                     </td>
                     <td>
                       <div class="table-member-stack">
-                        <div class="table-member" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9)">MR</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)">OP</div>
-                        <div class="table-member" style="background:linear-gradient(135deg,#34D399,#10B981)">JC</div>
+                        <div class="table-member" style="background:#0EA5E9">MR</div>
+                        <div class="table-member" style="background:#7C3AED">OP</div>
+                        <div class="table-member" style="background:#10B981">JC</div>
                       </div>
                     </td>
                     <td>
